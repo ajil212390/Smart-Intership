@@ -1,0 +1,323 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Student Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+                "sidebar-active-bg": "#eef6ff",
+                "sidebar-text": "#4b5563",
+                "sidebar-active-text": "#137fec",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-item {
+            background-color: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden">
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-screen shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-slate-900 dark:text-white leading-none">Smart Internship</h2>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Super Admin</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all group" href="{% url 'core:dashboard' %}">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all group" href="{% url 'core:manage_institutions' %}">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">domain</span>
+<span class="text-sm font-semibold">Institutions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 dark:bg-primary/10 text-primary transition-all group" href="{% url 'core:student_management' %}">
+<span class="material-symbols-outlined text-[22px] fill-1" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-sm font-bold">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all group" href="{% url 'core:manage_coordinators' %}">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">model_training</span>
+<span class="text-sm font-semibold">Trainings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all group" href="{% url 'core:system_reports' %}">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary">bar_chart</span>
+<span class="text-sm font-semibold">Reports</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10 border border-slate-200" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNK0FRHuX37UK8p795c3HzDJHFAWczq0fED5bR1hLMK5W3MTlFzjGJw_MGIEwzEvM-1-rVGONwD6qOgev3Yq3NA-bs9XhhpJPyJMAqUsssLaxFOONdIqCiFgy-OZOzAHJZ2kPbAu8uurl65reEJGNu15EXim6dGMsSSkZqrjhYRnf6bknhTu0-aT1GtEncClNf30AYrGMkd0dJFJsMDndYwyum8aVrs-Q5bzRR8AkWIxkg0ByJ3Ydrn3VQaDh966KsrxBuYjCwvx4X");'></div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-slate-900 dark:text-white truncate">Super Admin</p>
+<p class="text-[10px] text-slate-500 truncate">admin@smartintern.com</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<a href="{% url 'core:logout' %}" class="flex items-center gap-3 px-4 py-2.5 mt-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-sm font-semibold">Sign Out</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<header class="h-16 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0">
+<div class="flex items-center gap-2">
+<h1 class="text-lg font-bold text-slate-900 dark:text-white">Global Student Management</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNK0FRHuX37UK8p795c3HzDJHFAWczq0fED5bR1hLMK5W3MTlFzjGJw_MGIEwzEvM-1-rVGONwD6qOgev3Yq3NA-bs9XhhpJPyJMAqUsssLaxFOONdIqCiFgy-OZOzAHJZ2kPbAu8uurl65reEJGNu15EXim6dGMsSSkZqrjhYRnf6bknhTu0-aT1GtEncClNf30AYrGMkd0dJFJsMDndYwyum8aVrs-Q5bzRR8AkWIxkg0ByJ3Ydrn3VQaDh966KsrxBuYjCwvx4X"/>
+</div>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-center gap-2 mb-6">
+<a class="text-slate-500 dark:text-slate-400 text-xs font-medium flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">home</span> Home
+                </a>
+<span class="text-slate-300 text-xs">/</span>
+<span class="text-primary text-xs font-semibold">Global Students</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="text-2xl font-black text-slate-900 dark:text-white">Global Student Directory</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage all students across registered partner institutions.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-11 px-4 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined mr-2 text-[18px]">download</span>
+<span>Export</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-11 px-5 bg-primary text-white text-sm font-bold hover:shadow-lg hover:shadow-primary/25 transition-all">
+<span class="material-symbols-outlined mr-2 text-[18px]">person_add</span>
+<span>Add Student</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<span class="text-emerald-600 text-[11px] font-bold bg-emerald-50 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Total Students</p>
+<p class="text-slate-900 dark:text-white text-2xl font-black mt-1">12,840</p>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-blue-500/10 rounded-xl">
+<span class="material-symbols-outlined text-blue-500">work</span>
+</div>
+<span class="text-emerald-600 text-[11px] font-bold bg-emerald-50 px-2 py-0.5 rounded-full">+5%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Active Interns</p>
+<p class="text-slate-900 dark:text-white text-2xl font-black mt-1">4,120</p>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2.5 bg-emerald-500/10 rounded-xl">
+<span class="material-symbols-outlined text-emerald-500">check_circle</span>
+</div>
+<span class="text-emerald-600 text-[11px] font-bold bg-emerald-50 px-2 py-0.5 rounded-full">+8%</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">Placed Students</p>
+<p class="text-slate-900 dark:text-white text-2xl font-black mt-1">3,560</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 mb-6 shadow-sm">
+<div class="flex flex-col lg:flex-row gap-4">
+<div class="flex-1">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 pl-11 pr-4 text-sm focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all dark:text-white placeholder:text-slate-400" placeholder="Search by name, student ID, or email address..."/>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<select class="h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:border-primary focus:ring-4 focus:ring-primary/10 dark:text-white min-w-[200px]">
+<option>All Institutions</option>
+<option>Stanford University</option>
+<option>MIT Institute</option>
+<option>Harvard Academy</option>
+</select>
+<select class="h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-sm focus:border-primary focus:ring-4 focus:ring-primary/10 dark:text-white min-w-[150px]">
+<option>All Cities</option>
+<option>San Francisco</option>
+<option>New York</option>
+</select>
+<button class="h-12 px-6 bg-slate-900 dark:bg-primary text-white text-sm font-bold rounded-xl flex items-center gap-2 hover:bg-slate-800 dark:hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-[20px]">tune</span> Filter
+                        </button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Student Details</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Institution</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Course / Batch</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Contact</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Status</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-200 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIUE4nmYtNZ2KmOJuXZqh41Nh7QJ_R4ICaGnvweQXkg2-xqw27v2Ohp-GQR_3qlRj99BGcbFvdZoNAK8e-zUUb3zLqT7J7bS84XALp8LBVqiWitbTRqr1bvzDAxOxJ-xGBaNmyVvosh3wcPT754lA0TwHXYoivR3jV8qaWMNjyxxdTBPgQys-3CjUXiU-9oMUtJPLvc8q5rdQoyw3GGXi9CWdgpBhoI3rcQjrRax68V1gBlegawR2RECxwyDkHPw6BzoTsxsoVOD6_");'></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Sarah Jenkins</p>
+<p class="text-[11px] text-slate-500 font-medium">STU-88291</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 whitespace-nowrap text-sm font-medium text-slate-600 dark:text-slate-400">Stanford University</td>
+<td class="px-6 py-5 whitespace-nowrap text-sm text-slate-500 dark:text-slate-400">Computer Science / 2024</td>
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="flex gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="s.jenkins@stanford.edu">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="+1 555-0102">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-800/50">Placed</span>
+</td>
+<td class="px-6 py-5 whitespace-nowrap text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-200 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwWaHPixCPJ71Ct65BWurqhKVHC8Rh_RBhzt7W3cw49AOhuE9llDz-zJPPccFq5rn3CyeK55cYsAyTJeSrpxdLdt1X9H2DwqKLwhmI3HhJUqYdzhm4ilIFTY0VSNkw4Lr-1kaxBOiJo6wbRwGHSK8MC08xNPLr1LpqenHqoVKjQG3anILjqv74-qnoNuAOhaa7oiGzyz8ho1r9UQpzcswRapreD5fT8G97Biv5ruiK5XWsD4FZOveZRVYsKN-IURKwdMbAlLpMmncN");'></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Marcus Thorne</p>
+<p class="text-[11px] text-slate-500 font-medium">STU-88450</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 whitespace-nowrap text-sm font-medium text-slate-600 dark:text-slate-400">MIT Institute</td>
+<td class="px-6 py-5 whitespace-nowrap text-sm text-slate-500 dark:text-slate-400">Data Science / 2025</td>
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="flex gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800/50">Internship Ongoing</span>
+</td>
+<td class="px-6 py-5 whitespace-nowrap text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-slate-200 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCnfmqk9DXNBaQo1jHVgm4lBYlcz-QssvtVKkJbcQxej2E1EgCwhvMnXjiQRZ2x-kho1bbJ04-7WnTao5HNA1_eJZGmQBcJkEI9RnqoggnJKM4sNKucXeHiMu07tai10ItvrXWSpojwBNf7ygZ_vmMZ2hhDFo89K2-8BNSeewODjH9scLBVDNDqO_RLkS6fkiC-bGIVynh69cieBzpqBIgAAMSsfw2Oys63FM05SxUmxXW4xwqaIhq4O88qXyBXXhP4F7fg5aov1ySE");'></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Elena Rodriguez</p>
+<p class="text-[11px] text-slate-500 font-medium">STU-88122</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 whitespace-nowrap text-sm font-medium text-slate-600 dark:text-slate-400">Harvard Academy</td>
+<td class="px-6 py-5 whitespace-nowrap text-sm text-slate-500 dark:text-slate-400">Economics / 2024</td>
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="flex gap-1">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700/50">Active</span>
+</td>
+<td class="px-6 py-5 whitespace-nowrap text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-5 flex items-center justify-between bg-slate-50/30 dark:bg-slate-800/20 border-t border-slate-100 dark:border-slate-800">
+<p class="text-xs text-slate-500 dark:text-slate-400">
+                        Showing <span class="font-bold text-slate-900 dark:text-white">1</span> to <span class="font-bold text-slate-900 dark:text-white">10</span> of <span class="font-bold text-slate-900 dark:text-white">12,840</span> entries
+                    </p>
+<nav class="flex items-center gap-1.5">
+<button class="flex items-center justify-center size-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-8 rounded-lg bg-primary text-white text-[13px] font-bold shadow-sm shadow-primary/20">1</button>
+<button class="flex items-center justify-center size-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-white text-[13px] font-semibold transition-all">2</button>
+<button class="flex items-center justify-center size-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-white text-[13px] font-semibold transition-all">3</button>
+<span class="px-1 text-slate-400 text-xs">...</span>
+<button class="flex items-center justify-center size-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-white text-[13px] font-semibold transition-all">1284</button>
+<button class="flex items-center justify-center size-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+<div class="h-10"></div>
+</div>
+</main>
+</div>
+
+</body></html>

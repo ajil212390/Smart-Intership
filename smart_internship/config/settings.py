@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     'corsheaders',
     
     # Local apps
+    'core',  # Core app with template views
     'apps.accounts',
     'apps.institutions',
     'apps.coordinators',
@@ -119,3 +120,17 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ],
 }
+
+# Authentication settings
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/login/'
+
+# Custom user model
+AUTH_USER_MODEL = 'accounts.User'
+
+# Authentication backends - use email instead of username
+AUTHENTICATION_BACKENDS = [
+    'apps.accounts.backends.EmailBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]

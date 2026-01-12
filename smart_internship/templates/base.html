@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{% block title %}Smart Internship{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+    <style>
+        /* Fallback for browsers that may show ligature text if font fails to load */
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; line-height: 1; vertical-align: middle; }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "sidebar-active-bg": "#eef6ff",
+                        "sidebar-text": "#516d8a",
+                        "sidebar-active-text": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .active-link .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+    <aside class="w-64 bg-white dark:bg-slate-950 flex flex-col h-full shrink-0 border-r border-slate-200 dark:border-slate-800">
+        <div class="p-6 flex items-center gap-3">
+            <div class="bg-primary size-12 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                <span class="material-symbols-outlined text-3xl">school</span>
+            </div>
+            <div>
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Smart Internship</h1>
+                <p class="text-slate-500 text-[10px] font-bold uppercase tracking-wider">Super Admin</p>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 mt-2 space-y-1">
+            {% block sidebar %}
+            <a href="{% url 'core:dashboard' %}" class="flex items-center gap-4 px-4 py-3 rounded-xl bg-sidebar-active-bg text-sidebar-active-text active-link group">
+                <span class="material-symbols-outlined text-[24px]">grid_view</span>
+                <p class="text-[15px] font-semibold">Dashboard</p>
+            </a>
+            <a href="{% url 'core:manage_institutions' %}" class="flex items-center gap-4 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group">
+                <span class="material-symbols-outlined text-[24px]">domain</span>
+                <p class="text-[15px] font-semibold">Institutions</p>
+            </a>
+            <a href="{% url 'core:manage_coordinators' %}" class="flex items-center gap-4 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group">
+                <span class="material-symbols-outlined text-[24px]">group</span>
+                <p class="text-[15px] font-semibold">Users</p>
+            </a>
+            <a href="{% url 'core:student_management' %}" class="flex items-center gap-4 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group">
+                <span class="material-symbols-outlined text-[24px]">published_with_changes</span>
+                <p class="text-[15px] font-semibold">Trainers</p>
+            </a>
+            <a href="{% url 'core:system_reports' %}" class="flex items-center gap-4 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group">
+                <span class="material-symbols-outlined text-[24px]">bar_chart</span>
+                <p class="text-[15px] font-semibold">Reports</p>
+            </a>
+            {% endblock %}
+        </nav>
+        <div class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-xl text-sidebar-text dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group">
+                <span class="material-symbols-outlined text-[24px]">settings</span>
+                <p class="text-[15px] font-semibold">Settings</p>
+            </a>
+            <a href="{% url 'core:logout' %}" class="flex items-center gap-4 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors group">
+                <span class="material-symbols-outlined text-[24px]">logout</span>
+                <p class="text-[15px] font-semibold">Logout</p>
+            </a>
+        </div>
+    </aside>
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <header class="flex items-center justify-between bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-4">
+            <div class="flex items-center gap-6">
+                <h2 class="text-slate-900 dark:text-white text-xl font-bold tracking-tight">{% block page_heading %}Dashboard{% endblock %}</h2>
+                <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 w-72">
+                    <span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400" placeholder="Search..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2.5 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                </button>
+                <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-slate-900 dark:text-white leading-none">Admin User</p>
+                        <p class="text-xs text-slate-500 mt-1">System Controller</p>
+                    </div>
+                    <div class="size-10 bg-slate-200 dark:bg-slate-700 rounded-full bg-cover bg-center border-2 border-white dark:border-slate-800 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGiQ7nvigJ24GoQJdZJKJYW2nXwZq8qNKKN7YWnnAeJU33ML-oehLyEelLV5GYFsMooIPR57ZB_gLSjGujBu5oEE-HSzeEOB2FI_IU8hPVgqeaquD0zd6IY8fKqdr9noVKcgiNZxyBim89qMEbMxJ1n8eZfTAjPayccFZHnwY0ew6Zd7s1Jk4x2z0SiOaPnGB3ulRIx3beQDKNhf92d4YXnKXAwFEV_YZKsyj1jGXBBXuNUldJDdW394XhyP6Q1Gyaib0bJJCXtGht");'></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+<footer class="w-full py-6 px-10 flex flex-col items-center gap-2 md:flex-row md:justify-between text-slate-400 text-xs bg-transparent">
+    <p>© 2024 Smart Internship &amp; Skill Training Management System.</p>
+    <div class="flex gap-4">
+        <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+        <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+        <a class="hover:text-primary transition-colors" href="#">Support</a>
+    </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Coordinator</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts - Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-slate-100 min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#0d141b] dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Super Admin</h2>
+</div>
+<nav class="flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Users</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Institutions</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg" data-icon="MagnifyingGlass">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 h-full placeholder:text-slate-400 px-4 rounded-r-lg pl-2 text-sm font-normal" placeholder="Search resources..." value=""/>
+</div>
+</label>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Profile picture of the super admin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcEMkngrGUfKyaxgw-YZ6o5PUHxvbdNSrXknUczUg1UE5mW8sBxlJzC-12RJjzSVgrOx7QiW-7SMH39eBpIUfdZfHdxKW9oiDVDdCj6rj-J7rOtyxzDx1QBbRLh3CCZeAj_KAjq2bGIEyZzNPs8WLJu1z5puvWztbCJ4-ZTd7RX7vZUrJg2TX279yZzrednFNT3yHlpq4LRcNeLcaSv8gnPgGtMGS89ynZz5Gyywi-JnhS6BYnto620o2QqVWpSTJpcd-He4J0nd7J");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[800px] flex-1 px-4">
+<!-- Breadcrumbs -->
+<nav class="flex flex-wrap gap-2 items-center mb-4">
+<a class="text-primary text-sm font-medium hover:underline" href="#">Users</a>
+<span class="text-slate-400 material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Add New Coordinator</span>
+</nav>
+<!-- PageHeading -->
+<div class="flex flex-col gap-2 mb-8">
+<h1 class="text-[#0d141b] dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">Create Coordinator Account</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal">Set up a new administrative user and assign them to a primary institution. They will receive an email to verify their account.</p>
+</div>
+<!-- Main Form Card -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+<form action="#" class="p-8 space-y-8" method="POST">
+<!-- Section: Basic Information -->
+<div>
+<div class="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">
+<span class="material-symbols-outlined text-primary">person</span>
+<h2 class="text-[#0d141b] dark:text-white text-xl font-bold">Basic Information</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Full Name -->
+<label class="flex flex-col gap-2">
+<span class="text-[#0d141b] dark:text-slate-200 text-sm font-semibold">Full Name</span>
+<input class="form-input w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 px-4 text-base" placeholder="e.g. Jane Cooper" required="" type="text"/>
+</label>
+<!-- Email -->
+<label class="flex flex-col gap-2">
+<span class="text-[#0d141b] dark:text-slate-200 text-sm font-semibold">Email Address</span>
+<input class="form-input w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 px-4 text-base" placeholder="jane@institution.edu" required="" type="email"/>
+<p class="text-xs text-slate-400">Used for system login and notifications</p>
+</label>
+<!-- Phone Number -->
+<label class="flex flex-col gap-2">
+<span class="text-[#0d141b] dark:text-slate-200 text-sm font-semibold">Phone Number</span>
+<input class="form-input w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 px-4 text-base" placeholder="+1 (555) 000-0000" type="tel"/>
+</label>
+<!-- Primary Institution -->
+<label class="flex flex-col gap-2">
+<span class="text-[#0d141b] dark:text-slate-200 text-sm font-semibold">Primary Institution</span>
+<div class="relative">
+<select class="form-select w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 px-4 text-base appearance-none">
+<option disabled="" selected="" value="">Select an institution</option>
+<option value="1">Stanford University</option>
+<option value="2">MIT Academy</option>
+<option value="3">Global Health Institute</option>
+<option value="4">St. Jude Medical Center</option>
+</select>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Section: Login Credentials -->
+<div>
+<div class="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">
+<span class="material-symbols-outlined text-primary">lock</span>
+<h2 class="text-[#0d141b] dark:text-white text-xl font-bold">Login Credentials</h2>
+</div>
+<div class="max-w-md space-y-6">
+<!-- Temporary Password -->
+<label class="flex flex-col gap-2">
+<span class="text-[#0d141b] dark:text-slate-200 text-sm font-semibold">Temporary Password</span>
+<div class="relative">
+<input class="form-input w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-primary h-12 px-4 pr-12 text-base" placeholder="Min. 8 characters" required="" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</label>
+<!-- Options -->
+<div class="space-y-3">
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 size-5 rounded text-primary focus:ring-primary border-slate-300 dark:border-slate-700 dark:bg-slate-800" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Send credentials via email</span>
+<span class="text-xs text-slate-400">The user will receive an automated email with their login link and temporary password.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 size-5 rounded text-primary focus:ring-primary border-slate-300 dark:border-slate-700 dark:bg-slate-800" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors">Require password reset on first login</span>
+<span class="text-xs text-slate-400">Recommended for security compliance.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-end gap-4 pt-6 mt-8 border-t border-slate-100 dark:border-slate-800">
+<button class="px-6 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" type="button">
+                                Cancel
+                            </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-xl">person_add</span>
+                                Create Coordinator
+                            </button>
+</div>
+</form>
+</div>
+<!-- Help/Support text -->
+<div class="mt-8 p-4 bg-primary/5 border border-primary/10 rounded-lg flex gap-4">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-sm text-slate-600 dark:text-slate-400">
+<strong>Note:</strong> New coordinators are granted restricted administrative access only to their primary institution. You can manage additional permissions in the <em>User Roles</em> section after creation.
+                    </p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="py-10 px-10 border-t border-slate-200 dark:border-slate-800 text-center text-slate-400 text-sm">
+            © 2024 Admin Dashboard Pro. All rights reserved.
+        </footer>
+</div>
+</body></html>

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}Manage and Assign Coordinators{% endblock %}
+{% block page_heading %}Manage Coordinators{% endblock %}
+{% block content %}
+<div class="max-w-[1200px] mx-auto">
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Manage Coordinators</h2>
+<p class="text-slate-500 text-sm font-medium mt-1">Overview of academic staff assignments across the network.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-semibold text-slate-400 mb-1 uppercase tracking-wider">Total Coordinators</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">128</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded-full">+5%</span>
+<span class="text-xs text-slate-400 font-medium">vs last month</span>
+</div>
+</div>
+<div class="size-14 rounded-2xl bg-blue-50 dark:bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">group</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+<div>
+<p class="text-sm font-semibold text-slate-400 mb-1 uppercase tracking-wider">Unassigned</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">12</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-xs font-bold text-rose-600 bg-rose-50 dark:bg-rose-900/20 px-2 py-0.5 rounded-full">-2%</span>
+<span class="text-xs text-slate-400 font-medium">awaiting institution</span>
+</div>
+</div>
+<div class="size-14 rounded-2xl bg-orange-50 dark:bg-orange-500/10 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">assignment_late</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 dark:bg-slate-800/30 border-b border-slate-100 dark:border-slate-800">
+<th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Coordinator Name</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Assigned Institution</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Email Address</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Phone Number</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center ring-2 ring-slate-100" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAyWyLL1mByymCjUAj943MFTO0qV4z1gGg1f2yHgAuMFeuLYLvHsc6fwpxLo5XeIdvH1bYLHCa4_Pj3MPynHdvED7sxSWTusA-qbjSqFJorgsg0c4boeOL54KvnScZVIob903J9GthYvLUXWlxEIL3o1wIzxsz8WwTVJhQO9L01ojRkNigrnWgejc93g2AnzDNoLRgVsSvAt9Bw-7uhrEvANIIDBPWDHHSQxcycf5AgEEumBqgEKsV1_Ls5gni6AObYLrrXY070I7N')"></div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<select class="institution-select w-full max-w-[200px] border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[13px] font-medium rounded-xl focus:ring-primary focus:border-primary py-2 px-3">
+<option selected="">Harvard University</option>
+<option>Stanford University</option>
+<option>MIT</option>
+<option>Oxford</option>
+<option>Unassigned</option>
+</select>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-medium">john.doe@harvard.edu</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-medium">+1 234-567-890</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 text-[11px] font-bold rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center ring-2 ring-slate-100" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8n8ckm6JgU5aVXg45nIWrwyaesPWiJxh5XXk5jgRQsziacWArWE2IQDY_blUYsWr5KY4mJJNn49iAFg81vnf6duXibLWn5vS0_jLXrUXrJ64r99d6oInRCNzag6SyxJZkDJnUbJZaIaKGS8B1YHVdbKsJHZFIHFKHHn3_u_3QBUk2sv1Ws08-4JqPX0FXDiB2xt38HIVB-Ck_jucWFoNGEZ7-rWthbflDcz-YdmjZPYYEbsXOidQWFLTpkqBGMRZXSLnLUnucC96E')"></div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Jane Smith</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<select class="institution-select w-full max-w-[200px] border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[13px] font-medium rounded-xl focus:ring-primary focus:border-primary py-2 px-3">
+<option>Harvard University</option>
+<option selected="">Stanford University</option>
+<option>MIT</option>
+<option>Oxford</option>
+<option>Unassigned</option>
+</select>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-medium">jane.smith@stanford.edu</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-medium">+1 987-654-321</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 text-[11px] font-bold rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center ring-2 ring-slate-100" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjyrkoOkYR8wxpA7xJD3PnBZ1wfTVUpJg1cYnHVH9WjUKTq2RtiPf_xZZmlmk4AcJTvw1I0dr3Pgg3ob_qMIaPGapB6zSGRzMr8-dNwhAxMHImU6cU5XuEMwfQGzVLyNi_nA3KQfLCaNMEj_U-96rW-Yu_RclGpAh4D-BSp6Y27qRaF7eooqaFMN9wp18YtUt_SGINurazdwSO8dnyfuMyqp8fcQlPWNyJN8Dbv3wvHUyJi9apGPwZpmV6lqAm85ybZHuAcB_NI_wf')"></div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Robert Brown</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<select class="institution-select w-full max-w-[200px] border-rose-100 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-900/10 text-rose-600 dark:text-rose-400 text-[13px] font-bold rounded-xl focus:ring-rose-500 focus:border-rose-500 py-2 px-3">
+<option>Harvard University</option>
+<option>Stanford University</option>
+<option>MIT</option>
+<option>Oxford</option>
+<option selected="">Unassigned</option>
+</select>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-medium">robert.b@gmail.com</td>
+<td class="px-6 py-4 text-sm text-slate-500 font-medium">+1 555-010-999</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 text-[11px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider">Inactive</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/5 rounded-lg transition-all"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Showing 1 to 3 of 128 results</span>
+<div class="flex items-center gap-2">
+<button class="size-9 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 disabled:opacity-30 transition-all" disabled="">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-xl bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 transition-all">1</button>
+<button class="size-9 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold text-slate-600 dark:text-slate-300 transition-all">2</button>
+<button class="size-9 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold text-slate-600 dark:text-slate-300 transition-all">3</button>
+<span class="px-2 text-slate-300">...</span>
+<button class="size-9 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold text-slate-600 dark:text-slate-300 transition-all">26</button>
+<button class="size-9 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 transition-all">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

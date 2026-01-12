@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Institution Details - Super Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "sidebar-bg": "#ffffff",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "nav-text": "#4c739a",
+                        "active-nav-bg": "#e8f2fe",
+                        "active-nav-text": "#137fec"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d141b] dark:text-slate-200">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-[280px] flex-shrink-0 bg-white dark:bg-[#16222e] border-r border-[#e7edf3] dark:border-slate-800 flex flex-col py-8 px-6">
+<div class="flex flex-col gap-10">
+<div class="flex items-center gap-3">
+<div class="bg-primary size-12 rounded-xl flex items-center justify-center text-white shadow-xl shadow-primary/30">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">school</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[17px] font-black leading-tight tracking-tight">Smart Internship</h1>
+<p class="text-[11px] text-[#4c739a] font-bold uppercase tracking-widest">Super Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-nav-text hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="text-[15px] font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3.5 rounded-xl bg-active-nav-bg text-active-nav-text transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1">corporate_fare</span>
+<span class="text-[15px] font-bold">Institutions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-nav-text hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[15px] font-semibold">Users</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-nav-text hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]">model_training</span>
+<span class="text-[15px] font-semibold">Trainers</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-nav-text hover:bg-slate-50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+<span class="text-[15px] font-semibold">Reports</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-2 pt-10">
+<button class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-nav-text hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[15px] font-semibold">System Settings</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3.5 rounded-xl text-red-500 hover:bg-red-50 transition-all">
+<span class="material-symbols-outlined text-[24px]">logout</span>
+<span class="text-[15px] font-semibold">Sign Out</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden">
+<header class="h-16 bg-white dark:bg-[#16222e] flex items-center justify-between px-8 border-b border-[#e7edf3] dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4c739a] text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-[#4c739a] font-medium" placeholder="Quick search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all" onclick="document.getElementById('addInstitutionModal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-lg">add</span>
+                    New Institution
+                </button>
+<button class="p-2.5 text-[#4c739a] hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full border-2 border-white dark:border-[#16222e]"></span>
+</button>
+<div class="h-8 w-[1px] bg-[#e7edf3] dark:border-slate-700"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Alex Thompson</p>
+<p class="text-[11px] text-[#4c739a] mt-1 font-bold uppercase">Super Admin</p>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center ring-4 ring-primary/5" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9tUvIFcFx2yWflWzjq4wcJLDm3oxNX2vW3JvyzkmCbL59zBXi7QpD-TW2ec8U0UWTCNTjYdqunNrDXGe8suVbDSrEZ9LhrAYNubi4eBdvV_AuHEWmoxZIvuTJ1moW9wSafaQLeHi9PPyf5IwRH6KqtRZHl0wtRv6c8Wl01H8sUp7LEMSktP09CiOx8czlhVJvxnH-_bFP_AFrN9-G9qJHLv2aXTn87MP9AvDZOYsjJ_fDoSSCdMBfXPEXl686494n_mUCIVafpF8Q");'></div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8">
+<nav class="flex items-center gap-2 text-[11px] text-[#4c739a] font-bold mb-6 uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Institutions</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-[#0d141b] dark:text-slate-300">University of Technology</span>
+</nav>
+<div class="bg-white dark:bg-[#16222e] rounded-2xl border border-[#e7edf3] dark:border-slate-800 shadow-sm p-8 mb-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="size-24 bg-slate-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center text-primary border border-[#e7edf3] dark:border-slate-700">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1">account_balance</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<h2 class="text-3xl font-black tracking-tight text-[#0d141b] dark:text-white">University of Technology</h2>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="size-1.5 rounded-full bg-green-500 mr-2"></span> Active
+                                </span>
+</div>
+<p class="text-[13px] text-[#4c739a] font-bold uppercase tracking-wider">Institution ID: <span class="text-[#0d141b] dark:text-slate-300 ml-1">INS-29384</span></p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-[#e7edf3] dark:border-slate-700 text-[#0d141b] dark:text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-lg">edit</span>
+                            Edit Profile
+                        </button>
+<button class="flex items-center gap-2 bg-red-50 text-red-600 border border-red-100 dark:bg-red-950/20 dark:border-red-900/30 px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-red-100 transition-all">
+<span class="material-symbols-outlined text-lg">block</span>
+                            Deactivate
+                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-white dark:bg-[#16222e] rounded-2xl border-l-[6px] border-l-primary border border-[#e7edf3] dark:border-slate-800 shadow-sm p-7">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-9 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">person_check</span>
+</div>
+<h3 class="text-xs font-black text-[#0d141b] dark:text-white uppercase tracking-widest">Key Personnel</h3>
+</div>
+<div class="space-y-6">
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">Principal Name</p>
+<p class="text-sm font-black text-[#0d141b] dark:text-white">Dr. Elizabeth Vance</p>
+</div>
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">Direct Email</p>
+<div class="flex items-center gap-2.5 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">alternate_email</span>
+<span class="font-bold text-[#4c739a]">e.vance@unitech.edu</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">Mobile Number</p>
+<div class="flex items-center gap-2.5 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">smartphone</span>
+<span class="font-bold text-[#4c739a]">+1 (212) 555-0100</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#16222e] rounded-2xl border border-[#e7edf3] dark:border-slate-800 shadow-sm p-7">
+<h3 class="text-xs font-black text-[#0d141b] dark:text-white mb-6 uppercase tracking-widest">Contact Information</h3>
+<div class="space-y-6">
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">General Email</p>
+<div class="flex items-center gap-2.5 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">mail</span>
+<span class="font-bold text-[#4c739a]">contact@unitech.edu</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">Phone Number</p>
+<div class="flex items-center gap-2.5 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">call</span>
+<span class="font-bold text-[#4c739a]">+1 (212) 555-0198</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">Address</p>
+<div class="flex items-start gap-2.5 text-sm">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5">location_on</span>
+<span class="font-bold text-[#4c739a]">785 Education Ave, Science District</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] text-[#4c739a] font-bold uppercase mb-2 tracking-wider">City / Country</p>
+<div class="flex items-center gap-2.5 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">public</span>
+<span class="font-bold text-[#4c739a]">New York, USA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-3 space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-[#16222e] p-6 rounded-2xl border border-[#e7edf3] dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="size-12 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">groups</span>
+</div>
+<span class="text-[10px] font-black text-green-500 uppercase tracking-widest">+12% New</span>
+</div>
+<p class="text-[10px] text-[#4c739a] font-black uppercase tracking-widest">Total Students</p>
+<p class="text-4xl font-black mt-1">4,250</p>
+</div>
+<div class="bg-white dark:bg-[#16222e] p-6 rounded-2xl border border-[#e7edf3] dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="size-12 bg-purple-50 dark:bg-purple-900/20 text-purple-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">diversity_3</span>
+</div>
+<span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Fixed</span>
+</div>
+<p class="text-[10px] text-[#4c739a] font-black uppercase tracking-widest">Coordinators</p>
+<p class="text-4xl font-black mt-1">124</p>
+</div>
+<div class="bg-white dark:bg-[#16222e] p-6 rounded-2xl border border-[#e7edf3] dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="size-12 bg-orange-50 dark:bg-orange-900/20 text-orange-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">dataset</span>
+</div>
+<span class="text-[10px] font-black text-orange-500 uppercase tracking-widest">8 Running</span>
+</div>
+<p class="text-[10px] text-[#4c739a] font-black uppercase tracking-widest">Active Batches</p>
+<p class="text-4xl font-black mt-1">32</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#16222e] rounded-2xl border border-[#e7edf3] dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="border-b border-[#e7edf3] dark:border-slate-800 px-8">
+<div class="flex gap-10">
+<button class="py-5 text-sm font-black text-primary border-b-2 border-primary tracking-tight">Coordinator List</button>
+<button class="py-5 text-sm font-bold text-[#4c739a] hover:text-[#0d141b] dark:hover:text-white transition-colors tracking-tight">Recent Activity</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 dark:bg-slate-800/30">
+<th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#4c739a] border-b border-[#e7edf3] dark:border-slate-800">Coordinator Name</th>
+<th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#4c739a] border-b border-[#e7edf3] dark:border-slate-800">Contact Email</th>
+<th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#4c739a] border-b border-[#e7edf3] dark:border-slate-800 text-center">Managed Batches</th>
+<th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-[#4c739a] border-b border-[#e7edf3] dark:border-slate-800 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7edf3] dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xs font-black">JD</div>
+<span class="text-sm font-black">John Dorsey</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-bold text-[#4c739a]">j.dorsey@unitech.edu</td>
+<td class="px-8 py-5 text-center">
+<span class="bg-slate-100 dark:bg-slate-700 px-3 py-1 rounded-lg text-xs font-black">04</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:text-primary/80 font-black text-xs uppercase tracking-widest">Details</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600 text-xs font-black">SM</div>
+<span class="text-sm font-black">Sarah Miller</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-bold text-[#4c739a]">s.miller@unitech.edu</td>
+<td class="px-8 py-5 text-center">
+<span class="bg-slate-100 dark:bg-slate-700 px-3 py-1 rounded-lg text-xs font-black">02</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:text-primary/80 font-black text-xs uppercase tracking-widest">Details</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 text-xs font-black">RK</div>
+<span class="text-sm font-black">Robert King</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-bold text-[#4c739a]">r.king@unitech.edu</td>
+<td class="px-8 py-5 text-center">
+<span class="bg-slate-100 dark:bg-slate-700 px-3 py-1 rounded-lg text-xs font-black">06</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-primary hover:text-primary/80 font-black text-xs uppercase tracking-widest">Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-5 bg-slate-50/50 dark:bg-slate-800/20 text-center">
+<button class="text-xs font-black text-[#4c739a] hover:text-primary transition-colors uppercase tracking-widest">View All Coordinators</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="px-8 py-5 bg-white dark:bg-[#16222e] border-t border-[#e7edf3] dark:border-slate-800 text-center md:text-left mt-auto">
+<p class="text-[11px] font-bold text-[#4c739a] uppercase tracking-widest">© 2023 Smart Internship &amp; Skill Training Management System. All rights reserved.</p>
+</footer>
+</main>
+</div>
+<div class="fixed inset-0 z-50 flex items-center justify-center hidden" id="addInstitutionModal">
+<div class="absolute inset-0 modal-overlay" onclick="document.getElementById('addInstitutionModal').classList.add('hidden')"></div>
+<div class="bg-white dark:bg-[#16222e] w-full max-w-2xl rounded-2xl shadow-2xl z-10 overflow-hidden relative border border-[#e7edf3] dark:border-slate-800">
+<div class="px-8 py-5 border-b border-[#e7edf3] dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+<h3 class="font-black text-lg tracking-tight">Add New Institution</h3>
+<button class="text-[#4c739a] hover:text-red-500" onclick="document.getElementById('addInstitutionModal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 max-h-[85vh] overflow-y-auto">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Institution Name</label>
+<input class="w-full bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="Enter full institution name" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Email Address</label>
+<input class="w-full bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="General contact email" type="email"/>
+</div>
+<div>
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Phone Number</label>
+<input class="w-full bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="Institution contact number" type="tel"/>
+</div>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-2xl border border-primary/10 space-y-6">
+<div class="flex items-center gap-3 mb-2">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">person_pin</span>
+</div>
+<h4 class="text-xs font-black text-primary uppercase tracking-widest">Principal Contact Information</h4>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-2 md:col-span-1">
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Principal's Full Name</label>
+<input class="w-full bg-white dark:bg-slate-800 border border-[#e7edf3] dark:border-slate-700 rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="Dr./Mr./Ms. Name" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Direct Email</label>
+<input class="w-full bg-white dark:bg-slate-800 border border-[#e7edf3] dark:border-slate-700 rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="principal@institution.edu" type="email"/>
+</div>
+<div>
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Mobile Number</label>
+<input class="w-full bg-white dark:bg-slate-800 border border-[#e7edf3] dark:border-slate-700 rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="+1 (XXX) XXX-XXXX" type="tel"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Street Address</label>
+<input class="w-full bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="123 Education St." type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">City</label>
+<input class="w-full bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium" placeholder="e.g. New York" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-black text-[#4c739a] uppercase mb-2 tracking-widest">Country</label>
+<select class="w-full bg-[#f6f7f8] dark:bg-slate-800 border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary font-medium">
+<option>United States</option>
+<option>Canada</option>
+<option>United Kingdom</option>
+<option>India</option>
+</select>
+</div>
+</div>
+<div class="pt-6 flex gap-4">
+<button class="flex-1 bg-primary text-white py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20" type="button">Save Institution</button>
+<button class="flex-1 bg-[#f6f7f8] dark:bg-slate-800 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-700 transition-all text-[#4c739a]" onclick="document.getElementById('addInstitutionModal').classList.add('hidden')" type="button">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+</body></html>

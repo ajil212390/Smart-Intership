@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Institutional Performance Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav { background-color: rgba(19, 127, 236, 0.1); color: #137fec; border-right: 3px solid #137fec; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+<div class="p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 rounded-lg p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-none">Super Admin</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Management Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+<span class="text-sm font-medium">Trainers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border-r-2 border-primary" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1">bar_chart_4_bars</span>
+<span class="text-sm font-bold">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-slate-200 bg-cover bg-center" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAexe3rERerhk48kbpUFd83Vcbdm9xpf-MXg_upHVBUZhvQJ9NM2_m8iCGz02-vyYC5GB0lBC468u8O0-mVLbECNtUtcUsbYvlKRJ5mDc8WV_rG4RxY56XbYFPwl-RZ22ygnAR4cghLeAlD1hl_Ynil6KaaYhjyvDackMhHBdM-8M2rx9rUaHDkh0WnWwmyNQiyUADwg0PFEch25f45zTtvHNKiI8DJyWjsFeAp_RLZ7j7Fy_mjnWn-N8hQOOm-gXe9yc65ddrYSZ62')"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Alex Johnson</p>
+<p class="text-xs text-slate-500 truncate">System Administrator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+<!-- Header -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-4 sticky top-0 z-10">
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-xs font-medium">
+<a class="text-slate-500 hover:text-primary" href="#">Super Admin</a>
+<span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+<a class="text-slate-500 hover:text-primary" href="#">Reports</a>
+<span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+<span class="text-slate-900 dark:text-white">Institutional Performance</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-[1400px] mx-auto w-full flex flex-col gap-8">
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Institutional Performance Statistics</h2>
+<p class="text-slate-500 dark:text-slate-400">Monitor and evaluate health metrics across all registered educational institutions.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Advanced Filters
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold hover:bg-blue-600 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<p class="text-slate-500 text-sm font-medium">Avg. Placement Ratio</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">78.5%</p>
+<span class="text-green-600 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                                2.4%
+                            </span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<p class="text-slate-500 text-sm font-medium">Total Active Students</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">12,450</p>
+<span class="text-green-600 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                                120
+                            </span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<p class="text-slate-500 text-sm font-medium">Avg. Trainer Rating</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">4.2/5</p>
+<span class="text-green-600 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                0.1
+                            </span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+<p class="text-slate-500 text-sm font-medium">Internship Completion</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">91.2%</p>
+<span class="text-red-500 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                                0.5%
+                            </span>
+</div>
+</div>
+</div>
+<!-- Filters & Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<!-- Table Filters -->
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-4 bg-slate-50/50 dark:bg-slate-900">
+<div class="flex-1 min-w-[240px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search institution name..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<select class="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-300">
+<option>All Cities</option>
+<option>New York</option>
+<option>San Francisco</option>
+<option>London</option>
+</select>
+<div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 overflow-hidden">
+<span class="px-3 py-2 border-r border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 bg-slate-50 dark:bg-slate-700">DATE RANGE</span>
+<input class="px-4 py-2 border-none bg-transparent text-sm font-medium text-slate-700 dark:text-slate-300 focus:ring-0" type="text" value="Jan 1, 2024 - Dec 31, 2024"/>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Institution</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">City</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Total Students</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Placement Ratio</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Avg. Rating</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Internship %</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Global Institute of Tech</span>
+<span class="text-xs text-slate-500">ID: INS-29401</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-medium">New York</td>
+<td class="px-6 py-4 text-sm text-slate-700 dark:text-slate-300 font-bold">2,450</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-bold text-slate-900 dark:text-white">88%</span>
+<div class="w-20 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-green-500" style="width: 88%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">4.8</span>
+<span class="material-symbols-outlined text-yellow-400 text-[18px]" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">94.2%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">West Coast Academy</span>
+<span class="text-xs text-slate-500">ID: INS-11023</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-medium">San Francisco</td>
+<td class="px-6 py-4 text-sm text-slate-700 dark:text-slate-300 font-bold">1,890</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-bold text-slate-900 dark:text-white">72%</span>
+<div class="w-20 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-yellow-500" style="width: 72%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">4.2</span>
+<span class="material-symbols-outlined text-yellow-400 text-[18px]" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">88.5%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">London Vocational School</span>
+<span class="text-xs text-slate-500">ID: INS-88219</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-medium">London</td>
+<td class="px-6 py-4 text-sm text-slate-700 dark:text-slate-300 font-bold">3,120</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-bold text-slate-900 dark:text-white">61%</span>
+<div class="w-20 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-red-500" style="width: 61%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">3.9</span>
+<span class="material-symbols-outlined text-yellow-400 text-[18px]" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">82.1%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Tech Academy North</span>
+<span class="text-xs text-slate-500">ID: INS-45672</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-medium">Toronto</td>
+<td class="px-6 py-4 text-sm text-slate-700 dark:text-slate-300 font-bold">1,240</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-bold text-slate-900 dark:text-white">92%</span>
+<div class="w-20 h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-green-500" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">4.9</span>
+<span class="material-symbols-outlined text-yellow-400 text-[18px]" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">96.8%</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Showing 1 to 4 of 24 institutions</p>
+<div class="flex gap-1">
+<button class="px-3 py-1.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 rounded bg-primary text-white font-bold text-xs">1</button>
+<button class="px-3 py-1.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-50">2</button>
+<button class="px-3 py-1.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-50">3</button>
+<button class="px-3 py-1.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
